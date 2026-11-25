@@ -1,0 +1,15 @@
+# Environnement virtuel Python
+venv/
+
+# Cache Python
+__pycache__/
+*.pyc
+
+# Fichiers Jupyter temporaires
+.ipynb_checkpoints/
+
+# Modèles entraînés
+*.joblib
+
+# Dataset
+Churn_Modelling.csv
