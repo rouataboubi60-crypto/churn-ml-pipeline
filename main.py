@@ -1,4 +1,3 @@
-
 import argparse
 
 from model_pipeline import (
@@ -6,42 +5,34 @@ from model_pipeline import (
     train_model,
     evaluate_model,
     save_model,
-    load_model
+    load_model,
 )
 
 
 def main():
     """Exécuter le pipeline Machine Learning."""
 
-    parser = argparse.ArgumentParser(
-        description="Pipeline ML - Customer Churn"
+    parser = argparse.ArgumentParser(description="Pipeline ML - Customer Churn")
+
+    parser.add_argument(
+        "--data", default="Churn_Modelling.csv", help="Chemin du dataset"
     )
 
     parser.add_argument(
-        "--data",
-        default="Churn_Modelling.csv",
-        help="Chemin du dataset"
-    )
-
-    parser.add_argument(
-        "--model",
-        default="classifier.joblib",
-        help="Chemin du modèle sauvegardé"
+        "--model", default="classifier.joblib", help="Chemin du modèle sauvegardé"
     )
 
     parser.add_argument(
         "--action",
         choices=["train", "evaluate", "all"],
         default="all",
-        help="Action à exécuter"
+        help="Action à exécuter",
     )
 
     args = parser.parse_args()
 
     # Préparation des données
-    X_train, X_test, y_train, y_test = prepare_data(
-        args.data
-    )
+    X_train, X_test, y_train, y_test = prepare_data(args.data)
 
     # Entraînement et sauvegarde
     if args.action in ["train", "all"]:

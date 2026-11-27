@@ -5,6 +5,8 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+
 def prepare_data(filename):
     """Charger et préparer les données pour le modèle."""
 
@@ -12,12 +14,7 @@ def prepare_data(filename):
     df = pd.read_csv(filename)
 
     # 2. Supprimer les colonnes inutiles
-    df = df.drop(columns=[
-        "RowNumber",
-        "CustomerId",
-        "Surname",
-        "Geography"
-    ])
+    df = df.drop(columns=["RowNumber", "CustomerId", "Surname", "Geography"])
 
     # 3. Transformer Gender en nombres
     encoder = LabelEncoder()
@@ -33,14 +30,13 @@ def prepare_data(filename):
     )
 
     return X_train, X_test, y_train, y_test
+
+
 def train_model(X_train, y_train):
     """Entraîner un modèle Random Forest."""
 
     # 1. Créer le modèle
-    model = RandomForestClassifier(
-        n_estimators=100,
-        random_state=42
-    )
+    model = RandomForestClassifier(n_estimators=100, random_state=42)
 
     # 2. Entraîner le modèle
     model.fit(X_train, y_train)
@@ -49,6 +45,8 @@ def train_model(X_train, y_train):
 
     # 3. Retourner le modèle entraîné
     return model
+
+
 def evaluate_model(model, X_test, y_test):
     """Évaluer les performances du modèle."""
 
@@ -68,12 +66,16 @@ def evaluate_model(model, X_test, y_test):
     print(classification_report(y_test, y_pred))
 
     return accuracy
+
+
 def save_model(model, filename="classifier.joblib"):
     """Sauvegarder le modèle entraîné."""
 
     joblib.dump(model, filename)
 
     print("Modèle sauvegardé :", filename)
+
+
 def load_model(filename="classifier.joblib"):
     """Charger un modèle déjà sauvegardé."""
 
